@@ -1,0 +1,10 @@
+document.getElementById('db-file').addEventListener('change', function(e) {
+    const fichier = e.target.files[0];
+    const reader = new FileReader();
+    reader.onload = function(event) {
+        const donneesPartagees = JSON.parse(event.target.result);
+        // Ici, on charge les données dans vos graphiques Siberim
+        initialiserTableauDeBord(donneesPartagees);
+    };
+    reader.readAsText(fichier);
+});

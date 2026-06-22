@@ -1,0 +1,29 @@
+<?php
+// Autoriser toutes les machines du réseau à interroger cette API
+header("Access-Control-Allow-Origin: *");
+header("Access-Control-Allow-Headers: Content-Type");
+header("Access-Control-Allow-Methods: GET, POST");
+header("Content-Type: application/json");
+
+$file = 'database_central.json';
+
+// Si c'est une requête POST, on enregistre les données reçues
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $input = file_get_contents('php://input');
+    if ($input) {
+        file_put_contents($file, $input);
+        echo json_decode(true);
+    }
+    exit;
+}
+
+// Si c'est une requête GET, on lit et on renvoie le fichier
+if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+    if (file_exists($file)) {
+        echo file_get_contents($file);
+    } else {
+        echo json_encode(null); // Renvoie vide si le fichier n'existe pas encore
+    }
+    exit;
+}
+?>
